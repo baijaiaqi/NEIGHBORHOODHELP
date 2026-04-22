@@ -1,0 +1,87 @@
+<view class="page-container">
+  <view class="form-card">
+    
+    <view class="form-item border-bottom">
+      <text class="label">互助类型</text>
+      <radio-group class="radio-group" bindchange="onCategoryChange">
+        <label class="radio"><radio value="service" checked="{{category === 'service'}}" color="#2A5C4E"/>技能服务</label>
+        <label class="radio"><radio value="item" checked="{{category === 'item'}}" color="#2A5C4E"/>闲置流转</label>
+      </radio-group>
+    </view>
+
+    <view class="form-item border-bottom" wx:if="{{category === 'service'}}">
+      <text class="label">服务类型</text>
+      <radio-group class="radio-group" bindchange="onTypeChange">
+        <label class="radio"><radio value="provide" checked="{{type === 'provide'}}" color="#2A5C4E"/>提供帮助</label>
+        <label class="radio"><radio value="seek" checked="{{type === 'seek'}}" color="#2A5C4E"/>需要帮忙</label>
+      </radio-group>
+    </view>
+
+    <view class="form-item border-bottom" wx:if="{{category === 'item'}}">
+      <text class="label">流转方式</text>
+      <radio-group class="radio-group" bindchange="onItemModeChange">
+        <label class="radio"><radio value="free" checked="{{itemMode === 'free'}}" color="#2A5C4E"/>无偿赠送</label>
+        <label class="radio"><radio value="exchange" checked="{{itemMode === 'exchange'}}" color="#2A5C4E"/>物物交换</label>
+        <label class="radio"><radio value="rent" checked="{{itemMode === 'rent'}}" color="#2A5C4E"/>租赁</label>
+      </radio-group>
+    </view>
+
+    <view class="form-item border-bottom">
+      <input class="input-field" placeholder="一句话概括你的互助（如：考研高数辅导）" model:value="{{title}}" />
+    </view>
+
+    <view class="form-item border-bottom" style="align-items: flex-start; padding: 30rpx 0;">
+      <textarea class="textarea-field" placeholder="详细描述一下具体内容、要求或物品状态..." model:value="{{description}}" maxlength="500"></textarea>
+    </view>
+
+    <view class="form-item border-bottom" style="display: block;">
+      <text class="label" style="margin-bottom: 24rpx; display: block;">添加图片</text>
+      <view class="img-upload-box" bindtap="chooseImage">
+        <image wx:if="{{tempImgPath}}" src="{{tempImgPath}}" mode="aspectFill" class="uploaded-img"></image>
+        <text wx:else class="upload-icon">📷</text>
+      </view>
+    </view>
+
+    <view class="form-item border-bottom" bindtap="chooseLocation">
+      <text class="label">所在位置</text>
+      <view class="value-text {{locationName ? '' : 'placeholder-text'}}">{{locationName || '点击选择位置 📍'}}</view>
+    </view>
+
+    <view class="form-item border-bottom">
+      <text class="label">价格 (元)</text>
+      <input class="input-field right-align" type="digit" placeholder="0 表示免费" model:value="{{price}}" />
+    </view>
+
+    <view class="form-item border-bottom">
+      <text class="label">联系方式</text>
+      <view class="contact-picker-wrap">
+        <picker bindchange="onContactTypeChange" value="{{contactTypeIndex}}" range="{{contactTypes}}">
+          <view class="picker-display">
+            {{contactTypes[contactTypeIndex]}} <text class="arrow">▼</text>
+          </view>
+        </picker>
+        <input class="input-field right-align" placeholder="输入账号/号码" model:value="{{contact}}" />
+      </view>
+    </view>
+
+    <view class="form-item border-bottom">
+      <text class="label">有效时间</text>
+      <picker bindchange="onExpireChange" value="{{expireIndex}}" range="{{expireOptions}}">
+        <view class="value-text">{{expireOptions[expireIndex]}} ▾</view>
+      </picker>
+    </view>
+
+    <view class="form-item" style="padding-bottom: 10rpx;">
+      <view style="display: flex; flex-direction: column;">
+        <text class="label">允许多人接单 / 长期服务</text>
+        <text style="font-size: 22rpx; color: #999; margin-top: 8rpx;">开启后，被接单不会下架或变为"进行中"</text>
+      </view>
+      <switch checked="{{isMultiOrder}}" bindchange="onMultiOrderChange" color="#2A5C4E"/>
+    </view>
+
+  </view>
+
+  <button class="publish-btn" bindtap="submitPost">确认发布</button>
+  
+  <view style="height: 60rpx;"></view>
+</view>

@@ -1,0 +1,54 @@
+<view class="tabs">
+  <view class="tab-item {{currentTab === 'publish' ? 'active' : ''}}" bindtap="switchTab" data-tab="publish">我发布的</view>
+  <view class="tab-item {{currentTab === 'take' ? 'active' : ''}}" bindtap="switchTab" data-tab="take">我参与的</view>
+</view>
+
+<view class="list-container" wx:if="{{myList.length > 0}}">
+  <view class="service-card" wx:for="{{myList}}" wx:key="_id" bindtap="goToDetail" data-id="{{item._id}}" data-category="{{item.category}}">
+    
+    <view class="card-header">
+      <view class="header-left">
+        <text class="tag tag-provide" wx:if="{{item.category === 'service' || !item.category}}">🛠️ 技能</text>
+        <text class="tag tag-item" wx:if="{{item.category === 'item'}}">📦 物品</text>
+        <text class="card-time">{{item.createTimeFormatted || '刚刚'}}</text>
+      </view>
+      <text class="price" wx:if="{{item.price > 0}}">￥{{item.price}}</text>
+      <text class="price free" wx:else>免费</text>
+    </view>
+    
+    <view class="card-title">{{item.title}}</view>
+
+    <view class="card-action">
+      <view class="status-wrap">
+        <text wx:if="{{item.status === 0}}" class="status-text text-green">🚀 待接单</text>
+        <text wx:if="{{item.status === 2}}" class="status-text text-blue">⏳ 进行中</text>
+        <text wx:if="{{item.status === 1}}" class="status-text text-gray">✅ 已结单</text>
+      </view>
+
+      <view class="btn-wrap" wx:if="{{currentTab === 'publish'}}">
+        <button wx:if="{{item.status === 0}}" class="action-btn btn-light" catchtap="quickComplete" data-id="{{item._id}}" data-category="{{item.category}}">提前结单</button>
+        <button wx:if="{{item.status === 0}}" class="action-btn btn-red" catchtap="deletePost" data-id="{{item._id}}" data-category="{{item.category}}">删除</button>
+        </view>
+    </view>
+  </view>
+</view>
+
+<view class="empty-tip" wx:else>
+  <text class="empty-icon">📭</text>
+  <text class="empty-text">{{currentTab === 'publish' ? '你还没有发布过任何内容哦~' : '你还没有参与过互助，快去大厅看看吧~'}}</text>
+</view>
+
+<view class="modal-mask" wx:if="{{showRateModal}}">
+  <view class="modal-box">
+    <view class="modal-title">互助完成，给TA打个分吧！</view>
+    <view class="stars-wrap">
+      <text wx:for="{{[1, 2, 3, 4, 5]}}" wx:key="*this" class="star {{rateScore >= item ? 'star-active' : ''}}" bindtap="setScore" data-score="{{item}}">★</text>
+    </view>
+    <view class="score-text">{{rateScore}} 星好评</view>
+    <textarea class="rate-input" placeholder="写几句友善的评价吧..." model:value="{{rateText}}" fixed="true"></textarea>
+    <view class="modal-btns">
+      <button class="cancel-btn" bindtap="closeRateModal">取消</button>
+      <button class="confirm-btn" bindtap="submitRate">提交评价</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,157 @@
+page { background-color: #F4F2EF; font-family: -apple-system, sans-serif; }
+.page-container { min-height: 100vh; position: relative; }
+
+/* 头部卡片 */
+.detail-header { background: #FFF; padding: 40rpx; margin-bottom: 20rpx; border-bottom-left-radius: 40rpx; border-bottom-right-radius: 40rpx; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.03); }
+.user-row { display: flex; align-items: center; margin-bottom: 30rpx; }
+.avatar { width: 80rpx; height: 80rpx; border-radius: 50%; margin-right: 20rpx; }
+.user-info { flex: 1; display: flex; flex-direction: column; }
+.nickname { font-size: 32rpx; font-weight: bold; color: #333; }
+.time { font-size: 24rpx; color: #999; margin-top: 4rpx; }
+.price-box { color: #ee0a24; font-weight: bold; }
+.symbol { font-size: 28rpx; margin-right: 4rpx; }
+.num { font-size: 48rpx; }
+.free { color: #2A5C4E; font-size: 36rpx; }
+.title { display: block; font-size: 40rpx; font-weight: 900; color: #1A1A1A; margin-bottom: 24rpx; line-height: 1.4; }
+.tags-row { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.tag { font-size: 22rpx; padding: 6rpx 16rpx; border-radius: 10rpx; font-weight: bold; }
+.tag-green { background: rgba(42, 92, 78, 0.1); color: #2A5C4E; }
+.tag-orange { background: rgba(245, 154, 35, 0.1); color: #F59A23; }
+.tag-blue { background: rgba(25, 137, 250, 0.1); color: #1989fa; }
+.tag-multi { background: rgba(156, 39, 176, 0.1); color: #9c27b0; }
+
+/* 详情描述 */
+.detail-body { background: #FFF; padding: 40rpx; border-radius: 40rpx; margin-bottom: 20rpx; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.03); }
+.description { font-size: 30rpx; color: #444; line-height: 1.6; display: block; margin-bottom: 30rpx; white-space: pre-wrap; }
+.main-img { width: 100%; border-radius: 20rpx; margin-bottom: 30rpx; }
+
+/* 详情页标签组排版 */
+.action-tags-row { display: flex; flex-wrap: wrap; gap: 20rpx; margin-top: 20rpx; }
+.location-box { display: inline-flex; align-items: center; background: #F8F8F8; padding: 12rpx 24rpx; border-radius: 40rpx; }
+.loc-icon { font-size: 28rpx; margin-right: 8rpx; }
+.loc-text { font-size: 26rpx; color: #666; }
+
+/* 联系TA 专属高亮按钮 */
+.contact-box { display: inline-flex; align-items: center; background: #E3EDE9; padding: 12rpx 24rpx; border-radius: 40rpx; transition: opacity 0.2s; }
+.contact-box:active { opacity: 0.7; }
+.contact-box .loc-text { color: #2A5C4E; font-weight: bold; }
+
+/* 留言区 */
+.comment-section { background: #FFF; padding: 40rpx; border-top-left-radius: 40rpx; border-top-right-radius: 40rpx; min-height: 400rpx; }
+.section-title { font-size: 34rpx; font-weight: bold; color: #333; margin-bottom: 30rpx; }
+.comment-item { display: flex; margin-bottom: 30rpx; border-bottom: 1rpx solid #F5F5F5; padding-bottom: 20rpx; }
+.c-avatar { width: 70rpx; height: 70rpx; border-radius: 50%; margin-right: 20rpx; }
+.c-content-box { flex: 1; }
+
+/* 🌟 微调原有的名字时间行布局 */
+.c-name-time { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12rpx; width: 100%; }
+
+/* 单人结算小按钮样式 */
+.btn-single-settle {
+  background: #FFF3E0; 
+  color: #F59A23;
+  font-size: 22rpx; 
+  font-weight: bold;
+  padding: 8rpx 24rpx; 
+  border-radius: 30rpx;
+  border: 2rpx solid #F59A23;
+  transition: all 0.2s;
+}
+.btn-single-settle:active { opacity: 0.7; }
+
+/* 🌟 新增：已结算灰色按钮样式 */
+.btn-single-settled {
+  background: #F5F5F5; 
+  color: #999;
+  font-size: 22rpx; 
+  font-weight: bold;
+  padding: 8rpx 24rpx; 
+  border-radius: 30rpx;
+  border: 2rpx solid #E0E0E0;
+}
+
+.c-name { font-size: 28rpx; font-weight: bold; color: #555; }
+.c-time { font-size: 22rpx; color: #999; }
+.c-text { font-size: 28rpx; color: #333; line-height: 1.5; }
+.c-attached-img { width: 180rpx; height: 180rpx; border-radius: 12rpx; margin-top: 16rpx; display: block; border: 1rpx solid #EEE; }
+
+.empty-comment { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60rpx 0; }
+.empty-comment text:first-child { font-size: 80rpx; margin-bottom: 20rpx; }
+.empty-text { font-size: 28rpx; color: #999; }
+
+.bottom-spacer { height: calc(160rpx + env(safe-area-inset-bottom)); }
+
+/* ================= 评价弹窗专属样式 ================= */
+.modal-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 900; animation: fadeIn 0.3s ease; }
+.eval-panel { position: fixed; bottom: 0; left: 0; right: 0; background: #FFFFFF; border-top-left-radius: 40rpx; border-top-right-radius: 40rpx; padding: 40rpx 40rpx calc(40rpx + env(safe-area-inset-bottom)); z-index: 999; transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.eval-panel.show { transform: translateY(0); }
+.eval-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40rpx; }
+.eval-title { font-size: 34rpx; font-weight: bold; color: #333; }
+.close-icon { font-size: 40rpx; color: #999; padding: 10rpx; }
+.star-section { display: flex; flex-direction: column; align-items: center; margin-bottom: 40rpx; }
+.star-row { display: flex; gap: 20rpx; margin-bottom: 12rpx; }
+.star { font-size: 70rpx; color: #E8E8E8; transition: color 0.2s; }
+.star-active { color: #FFB800; }
+.star-text { font-size: 26rpx; color: #666; font-weight: 500; }
+.tag-section { display: flex; flex-wrap: wrap; gap: 20rpx; margin-bottom: 40rpx; }
+.eval-tag { padding: 12rpx 28rpx; border-radius: 60rpx; font-size: 26rpx; color: #666; background: #F5F5F5; border: 2rpx solid transparent; transition: all 0.2s; }
+.eval-tag.tag-active { background: #E3EDE9; color: #2A5C4E; border: 2rpx solid #2A5C4E; font-weight: bold; }
+.input-section { background: #F9F9F9; border-radius: 20rpx; padding: 24rpx; margin-bottom: 40rpx; }
+.eval-textarea { width: 100%; height: 140rpx; font-size: 28rpx; color: #333; line-height: 1.5; }
+.btn-submit-eval { background: #2A5C4E; color: #FFF; border-radius: 80rpx; height: 88rpx; line-height: 88rpx; font-size: 32rpx; font-weight: bold; width: 100%; box-shadow: 0 8rpx 20rpx rgba(42, 92, 78, 0.2); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ================= 修复后的绝对防挤压底部操作栏 ================= */
+.bottom-action-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: #FFF;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.05); z-index: 100;
+}
+
+/* 相机按钮 */
+.add-img-btn {
+  width: 64rpx; height: 64rpx;
+  display: flex; justify-content: center; align-items: center;
+  font-size: 36rpx; background: #F5F5F5; border-radius: 50%;
+  flex-shrink: 0; margin-right: 16rpx;
+}
+
+/* 输入框外壳 (占据所有剩余空间) */
+.input-wrapper {
+  flex: 1; height: 72rpx;
+  background-color: #F5F5F5; border-radius: 36rpx;
+  padding: 0 24rpx; box-sizing: border-box;
+  display: flex; align-items: center;
+}
+.comment-input {
+  width: 100%; font-size: 26rpx; color: #333; height: 100%;
+}
+
+/* 发送留言按钮 */
+.send-btn {
+  width: 100rpx; height: 72rpx;
+  background-color: #2A5C4E; color: #FFF;
+  font-size: 26rpx; font-weight: bold;
+  border-radius: 36rpx;
+  display: flex; justify-content: center; align-items: center;
+  flex-shrink: 0; margin-left: 16rpx;
+}
+
+/* 业务大按钮 (接单等) */
+.action-btn {
+  width: 150rpx; height: 72rpx;
+  border-radius: 36rpx;
+  font-size: 26rpx; font-weight: bold;
+  display: flex; justify-content: center; align-items: center;
+  flex-shrink: 0; margin-left: 16rpx; box-sizing: border-box;
+}
+.btn-primary { background: #E3EDE9; color: #2A5C4E; border: 2rpx solid #2A5C4E; }
+.btn-warning { background: #FFF3E0; color: #F59A23; border: 2rpx solid #F59A23; }
+.btn-disabled { background: #F5F5F5; color: #BBB; border: 2rpx solid #E0E0E0; }
+
+/* 悬浮图片预览区 */
+.img-preview-box { position: fixed; bottom: calc(110rpx + env(safe-area-inset-bottom)); left: 24rpx; background: #FFF; padding: 12rpx; border-radius: 16rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.1); z-index: 99; display: flex; }
+.img-preview-box image { width: 120rpx; height: 120rpx; border-radius: 12rpx; border: 2rpx solid #EEE; }
+.delete-btn { position: absolute; top: -10rpx; right: -10rpx; background: rgba(0,0,0,0.6); color: #FFF; width: 36rpx; height: 36rpx; text-align: center; line-height: 36rpx; font-size: 20rpx; border-radius: 50%; }

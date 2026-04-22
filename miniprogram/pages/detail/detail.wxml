@@ -1,0 +1,147 @@
+<wxs module="utils">
+  var checkSettled = function(settledList, openid) {
+    if (!settledList || settledList.length === 0) return false;
+    for (var i = 0; i < settledList.length; i++) {
+      if (settledList[i] === openid) return true;
+    }
+    return false;
+  }
+  module.exports = { isSettled: checkSettled };
+</wxs>
+
+<view class="page-container">
+  <view class="detail-header">
+    <view class="user-row">
+      <image class="avatar" src="{{detail.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="nickname">{{detail.nickName || '热心邻居'}}</text>
+        <text class="time">{{detail.createTimeFormatted}}</text>
+      </view>
+      <view class="price-box" wx:if="{{detail.price > 0}}">
+        <text class="symbol">¥</text><text class="num">{{detail.price}}</text>
+      </view>
+      <view class="price-box free" wx:else>免费</view>
+    </view>
+    
+    <text class="title">{{detail.title}}</text>
+    
+    <view class="tags-row">
+      <text class="tag tag-green" wx:if="{{category === 'service' && detail.type === 'provide'}}">提供帮助</text>
+      <text class="tag tag-orange" wx:if="{{category === 'service' && detail.type === 'seek'}}">需要帮忙</text>
+      <text class="tag tag-blue" wx:if="{{category === 'item'}}">闲置流转</text>
+      <text class="tag tag-multi" wx:if="{{detail.isMultiOrder}}">允许重复接单</text>
+    </view>
+  </view>
+
+  <view class="detail-body">
+    <text class="description">{{detail.description}}</text>
+    <image class="main-img" wx:if="{{detail.cloudImgId}}" src="{{detail.cloudImgId}}" mode="widthFix" bindtap="previewPostImg"></image>
+    
+    <view class="action-tags-row">
+      <view class="location-box" wx:if="{{detail.locationName}}">
+        <text class="loc-icon">📍</text>
+        <text class="loc-text">{{detail.locationName}}</text>
+      </view>
+      
+      <view class="contact-box" wx:if="{{detail.contact}}" bindtap="contactPublisher">
+        <text class="loc-icon">📞</text>
+        <text class="loc-text">联系TA ({{detail.contactType || '微信'}})</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="comment-section">
+    <view class="section-title">留言互动 ({{comments.length}})</view>
+    
+    <block wx:if="{{comments.length > 0}}">
+      <view class="comment-item" wx:for="{{comments}}" wx:key="_id">
+        <image class="c-avatar" src="{{item.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+        <view class="c-content-box">
+          
+          <view class="c-name-time">
+            <view style="display:flex; align-items:baseline; gap:16rpx;">
+              <text class="c-name">{{item.nickName}}</text>
+              <text class="c-time">{{item.createTimeFormatted}}</text>
+            </view>
+            
+            <block wx:if="{{myOpenid === detail._openid && item.content === '我接下了你的互助单！' && detail.isMultiOrder}}">
+              
+              <view class="btn-single-settled" wx:if="{{utils.isSettled(detail.settledTakers, item._openid)}}">
+                已结算
+              </view>
+              
+              <view class="btn-single-settle" wx:else catchtap="openSingleEval" data-takerid="{{item._openid}}" data-takername="{{item.nickName}}">
+                给TA结算
+              </view>
+              
+            </block>
+          </view>
+          
+          <text class="c-text" wx:if="{{item.content}}">{{item.content}}</text>
+          
+          <image class="c-attached-img" wx:if="{{item.commentImgId}}" src="{{item.commentImgId}}" mode="aspectFill" bindtap="previewCommentImg" data-src="{{item.commentImgId}}"></image>
+        </view>
+      </view>
+    </block>
+    
+    <view class="empty-comment" wx:else>
+      <text>🕊️</text>
+      <text class="empty-text">还没有留言，来打个招呼吧~</text>
+    </view>
+  </view>
+
+  <view class="bottom-spacer"></view>
+
+  <view class="img-preview-box" wx:if="{{commentImgPath}}">
+    <image src="{{commentImgPath}}" mode="aspectFill"></image>
+    <view class="delete-btn" bindtap="removeCommentImage">✖</view>
+  </view>
+
+  <view class="bottom-action-bar">
+    <view class="add-img-btn" bindtap="chooseCommentImage">📷</view>
+
+    <view class="input-wrapper">
+      <input class="comment-input" placeholder="留言互动..." model:value="{{commentContent}}" confirm-type="send" bindconfirm="sendComment" />
+    </view>
+
+    <view class="send-btn" bindtap="sendComment">发送</view>
+
+    <block wx:if="{{detail.status === 0}}">
+      <view class="action-btn btn-disabled" wx:if="{{myOpenid === detail._openid}}">自己发布</view>
+      <view class="action-btn btn-disabled" wx:elif="{{hasTaken}}">已接单</view>
+      <view class="action-btn btn-primary" bindtap="takeOrder" wx:else>接单</view>
+
+      <view class="action-btn btn-warning" bindtap="finishOrder" wx:if="{{myOpenid === detail._openid && detail.isMultiOrder}}">结束招募</view>
+    </block>
+
+    <block wx:elif="{{detail.status === 1}}">
+      <view class="action-btn btn-warning" bindtap="finishOrder" wx:if="{{myOpenid === detail._openid}}">完成互助</view>
+      <view class="action-btn btn-disabled" wx:else>已满员</view>
+    </block>
+
+    <block wx:elif="{{detail.status === 2}}">
+      <view class="action-btn btn-disabled">已结束</view>
+    </block>
+  </view>
+
+  <view class="modal-mask" wx:if="{{showEvalModal}}" bindtap="closeEval"></view>
+  <view class="eval-panel {{showEvalModal ? 'show' : ''}}">
+    <view class="eval-header">
+      <text class="eval-title">评价 {{currentEvalTakerName ? currentEvalTakerName : '本次互助'}}</text>
+      <text class="close-icon" bindtap="closeEval">✖</text>
+    </view>
+    <view class="star-section">
+      <view class="star-row">
+        <text wx:for="{{5}}" wx:key="*this" class="star {{evalStar >= index + 1 ? 'star-active' : ''}}" bindtap="chooseStar" data-star="{{index + 1}}">★</text>
+      </view>
+      <text class="star-text">{{evalStar === 5 ? '非常满意' : (evalStar >= 3 ? '基本满意' : '有待改善')}}</text>
+    </view>
+    <view class="tag-section">
+      <text wx:for="{{evalTags}}" wx:key="name" class="eval-tag {{item.selected ? 'tag-active' : ''}}" bindtap="toggleEvalTag" data-index="{{index}}">{{item.name}}</text>
+    </view>
+    <view class="input-section">
+      <textarea class="eval-textarea" placeholder="还有什么想对TA说的吗？(选填)" model:value="{{evalText}}" fixed="true" cursor-spacing="80"></textarea>
+    </view>
+    <button class="btn-submit-eval" bindtap="submitEval">提交评价</button>
+  </view>
+</view>

@@ -1,0 +1,39 @@
+page { background-color: #F4F2EF; font-family: -apple-system, sans-serif; }
+.page-container { padding: 40rpx 30rpx; }
+
+/* 顶部用户卡片 */
+.user-header { display: flex; align-items: center; background: linear-gradient(135deg, #2A5C4E 0%, #1D4238 100%); padding: 50rpx 40rpx; border-radius: 32rpx; box-shadow: 0 10rpx 30rpx rgba(42, 92, 78, 0.2); margin-bottom: 30rpx; position: relative; z-index: 10; }
+.avatar-wrapper { flex: 0 0 140rpx !important; width: 140rpx !important; height: 140rpx !important; padding: 0 !important; margin: 0 !important; border-radius: 50% !important; background: rgba(255, 255, 255, 0.2); border: 4rpx solid rgba(255, 255, 255, 0.8) !important; display: flex; justify-content: center; align-items: center; overflow: hidden !important; box-sizing: border-box !important; }
+.avatar-wrapper::after { border: none !important; }
+.avatar-img { width: 100% !important; height: 100% !important; border-radius: 50% !important; display: block; object-fit: cover; }
+.info-box { margin-left: 30rpx; flex: 1; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.nickname-input { font-size: 38rpx; font-weight: bold; color: #FFFFFF; margin-bottom: 16rpx; height: 50rpx; line-height: 50rpx; width: 100%; }
+.ph-color { color: rgba(255, 255, 255, 0.6); }
+
+/* 认证按钮 */
+.auth-btn { display: inline-flex; align-items: center; align-self: flex-start; padding: 8rpx 24rpx; border-radius: 40rpx; font-size: 24rpx; font-weight: bold; transition: all 0.3s ease; }
+.auth-gray { background-color: rgba(255, 255, 255, 0.2); color: #FFFFFF; border: 2rpx solid rgba(255, 255, 255, 0.4); }
+.auth-green { background-color: #E3EDE9; color: #2A5C4E; border: 2rpx solid #E3EDE9; box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1); }
+.auth-icon { margin-right: 8rpx; font-size: 26rpx; }
+
+/* 🌟 新增：信用星级展示面板样式 */
+.credit-panel { display: flex; align-items: center; background: #FFFFFF; padding: 30rpx 40rpx; border-radius: 24rpx; margin-top: -50rpx; margin-bottom: 40rpx; box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.04); position: relative; z-index: 5; padding-top: 50rpx; /* 弥补被上方卡片压住的空间 */ }
+.credit-score-box { display: flex; flex-direction: column; align-items: center; margin-right: 40rpx; }
+.credit-num { font-size: 56rpx; font-weight: 900; color: #FFB800; font-family: Impact, sans-serif; line-height: 1.1; }
+.credit-label { font-size: 22rpx; color: #999; margin-top: 6rpx; }
+.credit-divider { width: 2rpx; height: 80rpx; background: #EEEEEE; margin-right: 40rpx; }
+.credit-tags-box { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.credit-subtext { font-size: 24rpx; color: #999; margin-bottom: 12rpx; }
+.tags-row { display: flex; gap: 16rpx; }
+.top-tag { font-size: 22rpx; color: #2A5C4E; background: rgba(42, 92, 78, 0.1); padding: 6rpx 16rpx; border-radius: 12rpx; font-weight: bold; }
+.empty-tag { background: #F5F5F5; color: #CCC; }
+
+/* 下方菜单卡片 */
+.menu-card { background-color: #FFFFFF; border-radius: 32rpx; padding: 10rpx 30rpx; box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.03); }
+.menu-item { display: flex; justify-content: space-between; align-items: center; padding: 36rpx 10rpx; border-bottom: 2rpx solid #F5F5F5; }
+.menu-item:active { background-color: #FAFAFA; }
+.menu-left { display: flex; align-items: center; }
+.menu-icon { font-size: 36rpx; margin-right: 20rpx; }
+.menu-left text:nth-child(2) { font-size: 30rpx; color: #333; font-weight: 500; }
+.badge { background-color: #EE0A24; color: #FFFFFF; font-size: 22rpx; padding: 2rpx 12rpx; border-radius: 20rpx; margin-left: 16rpx; font-weight: bold; }
+.arrow { color: #CCCCCC; font-size: 30rpx; font-family: consolas; }

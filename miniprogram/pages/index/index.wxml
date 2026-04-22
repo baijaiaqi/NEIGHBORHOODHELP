@@ -1,0 +1,121 @@
+<view class="page-container">
+  <view class="user-info-bar">
+    <view class="user-greeting">
+      <text class="user-name">Hi, {{nickName || '热心邻居'}}</text>
+      <view class="location-now" bindtap="openLocationPopup">
+        <text class="loc-icon">📍</text>
+        <text class="loc-name">{{locationName || '定位中...'}}</text>
+        <text class="loc-arrow">></text>
+      </view>
+    </view>
+    <view class="weather-mini" wx:if="{{weatherTemp}}">
+      <text>{{weatherTemp}}°C</text>
+    </view>
+  </view>
+
+  <view class="header-section">
+    <view class="search-bar">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索需要的服务或闲置物品" model:value="{{searchKey}}" bindconfirm="doSearch" bindinput="onSearchInput" confirm-type="search" />
+      <view class="clear-icon" wx:if="{{searchKey}}" bindtap="clearSearch">✖</view>
+    </view>
+  </view>
+
+  <view class="tab-section">
+    <view class="tab-item {{currentTab === 'service' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="service">
+      <text class="tab-text">🛠️ 技能服务</text>
+      <view class="tab-line" wx:if="{{currentTab === 'service'}}"></view>
+    </view>
+    <view class="tab-item {{currentTab === 'item' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="item">
+      <text class="tab-text">📦 闲置流转</text>
+      <view class="tab-line" wx:if="{{currentTab === 'item'}}"></view>
+    </view>
+  </view>
+
+  <view class="filter-section">
+    <scroll-view class="filter-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="filter-group" wx:if="{{currentTab === 'service'}}">
+        <text class="filter-tag {{filterType === 'all' ? 'active' : ''}}" bindtap="setFilterType" data-val="all">全部类型</text>
+        <text class="filter-tag {{filterType === 'provide' ? 'active' : ''}}" bindtap="setFilterType" data-val="provide">提供帮助</text>
+        <text class="filter-tag {{filterType === 'seek' ? 'active' : ''}}" bindtap="setFilterType" data-val="seek">需要帮忙</text>
+      </view>
+      
+      <view class="filter-group">
+        <text class="filter-tag time-toggle-tag" bindtap="toggleFilterTime">{{filterTime === 'desc' ? '最新发布 ↓' : '最早发布 ↑'}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <scroll-view class="list-section" scroll-y="true">
+    <block wx:if="{{listData.length > 0}}">
+      <view class="card" wx:for="{{listData}}" wx:key="_id" bindtap="goToDetail" data-id="{{item._id}}" data-category="{{currentTab}}">
+        <view class="card-header">
+          <view class="user-info">
+            <image class="avatar" src="{{item.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+            <view class="name-box">
+              <text class="nickname">{{item.nickName || '热心邻居'}}</text>
+            </view>
+          </view>
+          <view class="price-box" wx:if="{{item.price > 0}}">
+            <text class="price-symbol">¥</text><text class="price-num">{{item.price}}</text>
+          </view>
+          <view class="price-box free" wx:else>免费互助</view>
+        </view>
+
+        <view class="card-body">
+          <text class="card-title">{{item.title}}</text>
+          <text class="card-desc">{{item.description}}</text>
+          <image class="card-img" wx:if="{{item.cloudImgId}}" src="{{item.cloudImgId}}" mode="aspectFill" lazy-load="true"></image>
+          
+          <view class="location-wrapper">
+            <view class="card-location" wx:if="{{item.locationName}}">
+              <text class="loc-icon">📍</text><text>{{item.locationName}}</text>
+            </view>
+            <view class="distance-tag" wx:if="{{item.distanceText}}">{{item.distanceText}}</view>
+          </view>
+        </view>
+
+        <view class="card-footer">
+          <view class="footer-tags">
+            <text class="tag tag-provide" wx:if="{{currentTab === 'service' && item.type === 'provide'}}">提供帮助</text>
+            <text class="tag tag-seek" wx:if="{{currentTab === 'service' && item.type === 'seek'}}">需要帮忙</text>
+            <text class="tag tag-item" wx:if="{{currentTab === 'item' && (item.itemMode === 'free' || !item.itemMode)}}">无偿赠送</text>
+            <text class="tag tag-multi" wx:if="{{item.isMultiOrder}}">长期服务</text>
+            <text class="tag time-limit-tag {{item.isExpired ? 'expired-tag' : ''}}" wx:if="{{item.timeLeft}}">⏳ {{item.timeLeft}}</text>
+          </view>
+          <text class="card-time">{{item.createTimeFormatted}}</text>
+        </view>
+      </view>
+    </block>
+
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">🍃</text>
+      <text class="empty-text">暂时没有相关互助信息</text>
+    </view>
+    <view style="height: 60rpx;"></view>
+  </scroll-view>
+
+  <view class="modal-mask" wx:if="{{showLocPopup}}" bindtap="closeLocationPopup"></view>
+  <view class="loc-panel {{showLocPopup ? 'show' : ''}}">
+    <view class="loc-panel-header">
+      <text class="loc-panel-title">选择你所在的社区</text>
+      <text class="close-icon" bindtap="closeLocationPopup">✖</text>
+    </view>
+    <view class="loc-panel-subtitle">系统已为你锁定周边 2km 的信任社区</view>
+    <scroll-view class="loc-scroll" scroll-y="true">
+      <view class="loc-loading" wx:if="{{isLocating}}">
+        <text class="loading-icon">🛰️</text>
+        <text>正在扫描周边社区...</text>
+      </view>
+      <block wx:else>
+        <view class="poi-item" wx:for="{{poiList}}" wx:key="id" bindtap="choosePoi" data-name="{{item.title}}">
+          <view class="poi-left">
+            <text class="poi-name {{locationName === item.title ? 'poi-active' : ''}}">{{item.title}}</text>
+            <text class="poi-address">{{item.address}}</text>
+          </view>
+          <text class="poi-check" wx:if="{{locationName === item.title}}">✔</text>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+</view>

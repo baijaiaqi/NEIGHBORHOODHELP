@@ -1,0 +1,30 @@
+<view class="page-container">
+  <view class="loading-state" wx:if="{{isLoading}}">加载中...</view>
+  
+  <block wx:elif="{{messageList.length > 0}}">
+    <view class="msg-card {{!item.isRead ? 'unread-bg' : ''}}" wx:for="{{messageList}}" wx:key="_id" bindtap="goToDetail" data-postid="{{item.postId}}">
+      
+      <view class="unread-dot" wx:if="{{!item.isRead}}"></view>
+      
+      <image class="avatar" src="{{item.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      
+      <view class="msg-content">
+        <view class="msg-header">
+          <text class="nickname">{{item.nickName}}</text>
+          <text class="time">{{item.timeText}}</text>
+        </view>
+        <view class="msg-body">
+          <text class="msg-text" wx:if="{{item.content}}">{{item.content}}</text>
+          
+          <image class="msg-img" wx:if="{{item.commentImgId}}" src="{{item.commentImgId}}" mode="aspectFill" catchtap="previewImg" data-src="{{item.commentImgId}}"></image>
+        </view>
+      </view>
+      
+    </view>
+  </block>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">🔕</text>
+    <text class="empty-text">暂时没有新消息哦~</text>
+  </view>
+</view>
